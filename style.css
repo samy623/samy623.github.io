@@ -129,3 +129,23 @@ footer { text-align: center; padding: 25px; font-size: 0.8rem; color: var(--text
     .section-title::after { width: 100px; }
     .projects-section { padding: 80px 20px; }
 }
+
+/* Nouveau style pour les liens-cartes */
+.card-link {
+    display: block; /* Prend toute la place */
+    text-decoration: none; /* Pas de soulignement */
+    color: inherit; /* Garde la couleur du texte normale */
+    height: 100%; /* S'assure que toutes les cartes ont la même hauteur */
+}
+
+/* On transfère l'effet de hover sur le lien */
+.card-link:hover .project-card {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 30px -15px rgba(2,12,27,0.7);
+    cursor: pointer;
+}
+
+/* On s'assure que le titre change de couleur au survol de la carte */
+.card-link:hover h3 {
+    color: var(--accent);
+}
