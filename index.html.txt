@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samy Mouchrek | Développeur Logiciel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SM.</div>
+        <ul class="nav-links">
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#contact" class="btn-contact">Me contacter</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="about">
+        <div class="hero-content">
+            <h4>Salut, je suis</h4>
+            <h1>Samy Mouchrek</h1>
+            <h3>Étudiant en Génie Logiciel & Développeur Backend</h3>
+            <p>Passionné par l'architecture logicielle, le C++ et les systèmes complexes. Je conçois actuellement des IA adaptatives sur Unreal Engine 5.</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn primary">Voir mes projets</a>
+                <a href="https://github.com/samy623" target="_blank" class="btn secondary"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="projects" class="projects-section">
+        <h2 class="section-title">Mes Projets</h2>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="card-header">
+                    <i class="fas fa-ghost icon-project"></i>
+                    <div class="links">
+                        <a href="https://github.com/samy623/EchoProtocol" target="_blank" aria-label="Lien GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>Echo Protocol (En cours)</h3>
+                <p class="tech-stack"><span>C++</span><span>Unreal Engine 5</span><span>AI / WFC</span></p>
+                <p class="description">
+                    Jeu d'infiltration procédural. Développement d'une IA comportementale (Behavior Trees) et génération de niveaux via l'algorithme Wave Function Collapse.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <div class="card-header">
+                    <i class="fas fa-temperature-high icon-project"></i>
+                    <div class="links">
+                        <a href="https://github.com/samy623/HeatMyFloor" target="_blank" aria-label="Lien GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>HeatMyFloor</h3>
+                <p class="tech-stack"><span>Java</span><span>MVC</span><span>Algorithmes</span></p>
+                <p class="description">
+                    Logiciel de bureau pour la planification de planchers chauffants. Architecture MVC robuste, Design Patterns et algorithmes de graphes pour l'optimisation.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <div class="card-header">
+                    <i class="fas fa-vote-yea icon-project"></i>
+                    <div class="links">
+                        <a href="https://github.com/samy623" target="_blank" aria-label="Lien GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <h3>Système Électoral</h3>
+                <p class="tech-stack"><span>C++</span><span>Backend</span><span>POO</span></p>
+                <p class="description">
+                    Backend de gestion électorale sécurisé. Gestion avancée de la mémoire (Smart Pointers), polymorphisme et validation stricte des données.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Travaillons ensemble</h2>
+        <p>À la recherche d'un stage pour l'Été 2026. Disponible dès maintenant pour du temps partiel.</p>
+        <a href="mailto:mouchreksamy@gmail.com" class="btn primary">mouchreksamy@gmail.com</a>
+
+        <div class="socials">
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/samy623" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Samy Mouchrek. Hébergé sur GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
