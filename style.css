@@ -149,3 +149,23 @@ footer { text-align: center; padding: 25px; font-size: 0.8rem; color: var(--text
 .card-link:hover h3 {
     color: var(--accent);
 }
+
+/* --- ANIMATION SCROLL --- */
+
+/* État initial : L'élément est invisible et décalé vers le bas */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px); /* Décalage de 30 pixels vers le bas */
+    transition: all 0.8s ease-out; /* L'animation dure 0.8 seconde */
+}
+
+/* État final : Quand le JS ajoute la classe "active" */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0); /* Retour à la position normale */
+}
+
+/* Petit délai pour que les cartes n'arrivent pas toutes exactement en même temps (Effet cascade) */
+.projects-grid a:nth-child(1) .reveal { transition-delay: 0.1s; }
+.projects-grid a:nth-child(2) .reveal { transition-delay: 0.2s; }
+.projects-grid a:nth-child(3) .reveal { transition-delay: 0.3s; }
