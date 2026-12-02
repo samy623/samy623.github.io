@@ -51,6 +51,9 @@ const EN = {
   "contact.cv": "Download (PDF)"
 };
 
+// Liens vers les vitrines : version française dans href, version anglaise dans data-href-en.
+document.querySelectorAll("[data-href-en]").forEach(a => { a.dataset.hrefFr = a.getAttribute("href"); });
+
 const FR = {};
 document.querySelectorAll("[data-i18n]").forEach(el => { FR[el.dataset.i18n] = el.textContent; });
 document.querySelectorAll("[data-i18n-alt]").forEach(el => { FR[el.dataset.i18nAlt] = el.alt; });
@@ -71,6 +74,9 @@ function apply(lang) {
   });
   document.querySelectorAll("[data-cv]").forEach(a => {
     a.href = lang === "en" ? "assets/Resume_Samy_Mouchrek_EN.pdf" : "assets/CV_Samy_Mouchrek_FR.pdf";
+  });
+  document.querySelectorAll("[data-href-en]").forEach(a => {
+    a.href = lang === "en" ? a.dataset.hrefEn : a.dataset.hrefFr;
   });
   document.documentElement.lang = lang;
   document.title = lang === "en" ? "Samy Mouchrek | Software engineering" : "Samy Mouchrek | Génie logiciel";
