@@ -3,6 +3,7 @@ const EN = {
   "skip": "Skip to content",
   "nav.exp": "Experience",
   "nav.projects": "Projects",
+  "nav.edu": "Education",
   "nav.contact": "Contact",
   "hero.lede": "Software engineering student at Université Laval. I build full-stack web apps and well-tested backends in C#, Java and TypeScript.",
   "hero.avail": "Available part-time now (about 15 hours a week, in Quebec City or remote) and for a credited internship in summer 2027.",
@@ -12,7 +13,7 @@ const EN = {
   "exp.title": "Experience",
   "exp.role": "Full-stack developer intern, TAQA Morocco",
   "exp.when": "May to July 2026, Casablanca",
-  "exp.alt": "Home page of the Microsoft 365 toolbox built at TAQA Morocco",
+  "exp.alt": "Training catalog of the Microsoft 365 toolbox built at TAQA Morocco, filterable by topic",
   "exp.p1": "TAQA Morocco is the largest private electricity producer in Morocco. I designed and built, on my own, an internal training portal that is now part of the company intranet and open to its roughly 830 employees.",
   "exp.f1": "REST API in C# .NET 8 with Entity Framework Core, Vue.js front end, PostgreSQL database containerized with Docker.",
   "exp.f2": "Videos up to 500 MB stored outside the database to keep the API fast.",
@@ -45,7 +46,9 @@ const EN = {
   "skills.langsv": "French and English",
   "contact.title": "Let's talk",
   "contact.body": "I'm looking for a summer 2027 internship and part-time work starting now.",
-  "contact.cv": "Resume (PDF)"
+  "contact.mail": "Email",
+  "contact.cvlabel": "Resume",
+  "contact.cv": "Download (PDF)"
 };
 
 const FR = {};
@@ -84,3 +87,32 @@ if (initial === "en") apply("en");
 toggle.addEventListener("click", () => {
   apply(document.documentElement.lang === "en" ? "fr" : "en");
 });
+
+// Souligne dans le menu la section en cours de lecture.
+// La section Contact est courte : tout en bas de la page, c'est elle qui est active.
+const navLinks = [...document.querySelectorAll('.top nav a[href^="#"]')];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+
+// Après un clic dans le menu, le lien cliqué reste souligné jusqu'à ce que la personne défile elle-même.
+let clicked = null;
+navLinks.forEach((a, i) => a.addEventListener("click", () => { clicked = i; markActive(); }));
+["wheel", "touchstart", "keydown"].forEach(ev =>
+  window.addEventListener(ev, () => { clicked = null; }, { passive: true }));
+
+function markActive() {
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  let current = -1;
+  if (clicked !== null) {
+    current = clicked;
+  } else if (atBottom) {
+    current = sections.length - 1;
+  } else {
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.35) current = i; });
+  }
+  navLinks.forEach((a, i) => {
+    if (i === current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("scroll", markActive, { passive: true });
+window.addEventListener("resize", markActive);
+markActive();

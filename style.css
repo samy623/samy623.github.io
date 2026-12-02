@@ -43,11 +43,13 @@ a:focus-visible, button:focus-visible {
 
 /* ---------- Barre du haut ---------- */
 .top {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 1.5rem 1.5rem 0;
+  position: sticky; top: 0; z-index: 5;
+  background: rgba(255,255,255,.94);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  padding: 1rem max(1.5rem, calc((100% - var(--wrap)) / 2 + 1.5rem));
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
+[id] { scroll-margin-top: 4.5rem; }
 .mark {
   font-family: var(--display); font-weight: 700; font-size: 1.125rem;
   text-decoration: none;
@@ -55,6 +57,11 @@ a:focus-visible, button:focus-visible {
 .top nav { display: flex; align-items: center; gap: 1.5rem; }
 .top nav a { text-decoration: none; color: var(--ardoise); font-weight: 500; }
 .top nav a:hover { color: var(--encre); }
+.top nav a[aria-current="true"] {
+  color: var(--encre);
+  text-decoration: underline; text-decoration-color: var(--fil);
+  text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
 .lang {
   font: 600 .875rem var(--text);
   color: var(--encre); background: transparent;
@@ -199,14 +206,31 @@ h3 {
 /* Contact */
 .contact {
   background: var(--encre); color: var(--blanc);
-  padding: 4.5rem 1.5rem 5rem;
+  padding: 3.5rem 1.5rem 4rem;
   margin-top: 2rem;
 }
 .contact > * { max-width: calc(var(--wrap) - 3rem); margin-left: auto; margin-right: auto; }
 .contact h2 { margin: 0 auto 1rem; }
 .contact p { margin-top: 0; }
-.contact-links { display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-weight: 600; font-size: 1.125rem; }
-.contact-links a { text-decoration-color: var(--fil); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.contact-cards {
+  list-style: none; padding: 0;
+  margin-top: 2rem; margin-bottom: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem;
+}
+.card {
+  display: flex; flex-direction: column; gap: .35rem;
+  height: 100%;
+  padding: 1.25rem 1.25rem;
+  border: 1.5px solid rgba(255,255,255,.28); border-radius: 8px;
+  text-decoration: none;
+  transition: border-color .15s, background-color .15s, transform .15s;
+}
+.card svg { width: 30px; height: 30px; margin-bottom: .6rem; color: var(--blanc); }
+.card-label { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.card-value { color: #C3CCD8; font-size: .95rem; overflow-wrap: anywhere; }
+.card:hover { border-color: var(--fil); background: rgba(255,255,255,.05); transform: translateY(-2px); }
+.card:hover svg { color: var(--fil); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 820px) {
@@ -216,6 +240,10 @@ h3 {
   .hero { padding-top: 2.5rem; gap: 2.5rem; }
   .project { gap: 1.5rem; }
   .project:nth-of-type(even) .visual { order: 0; }
+  .contact-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .contact-cards { grid-template-columns: 1fr; }
 }
 @media (min-width: 821px) and (max-width: 1000px) {
   .top nav a { font-size: .95rem; }
