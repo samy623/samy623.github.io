@@ -1,130 +1,184 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samy Mouchrek | Développeur Logiciel</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samy Mouchrek | Génie logiciel</title>
+  <meta name="description" content="Samy Mouchrek, étudiant en génie logiciel à l'Université Laval. Développement full-stack C# .NET, Java, Vue.js et React. Disponible pour un stage à l'été 2027.">
+  <meta property="og:title" content="Samy Mouchrek | Génie logiciel">
+  <meta property="og:description" content="Étudiant en génie logiciel à l'Université Laval. Stage full-stack chez TAQA Morocco, projets Java, C# et C++.">
+  <meta property="og:image" content="https://samy623.github.io/assets/taqa-accueil.jpg">
+  <meta property="og:url" content="https://samy623.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 
-    <nav>
-        <div class="logo">SM.</div>
-        <ul class="nav-links">
-            <li><a href="#about">À propos</a></li>
-            <li><a href="#projects">Projets</a></li>
-            <li><a href="#contact" class="btn-contact">Me contacter</a></li>
-        </ul>
+  <header class="top">
+    <a class="mark" href="#">Samy Mouchrek</a>
+    <nav aria-label="Navigation principale">
+      <a href="#experience" data-i18n="nav.exp">Expérience</a>
+      <a href="#projets" data-i18n="nav.projects">Projets</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <button class="lang" type="button" id="lang-toggle" aria-label="Switch to English">EN</button>
     </nav>
+  </header>
 
-    <header class="hero" id="about">
-        <div class="hero-content">
-            <h4>Salut, je suis</h4>
-            <h1>Samy Mouchrek</h1>
-            <h3>Étudiant en Génie Logiciel & Développeur Backend</h3>
-            <p>Passionné par l'architecture logicielle, le C++ et les systèmes complexes. Je conçois actuellement des IA adaptatives sur Unreal Engine 5.</p>
-            <div class="hero-btns">
-                <a href="#projects" class="btn primary">Voir mes projets</a>
-                <a href="https://github.com/samy623" target="_blank" class="btn secondary"><i class="fab fa-github"></i> GitHub</a>
-            </div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Samy Mouchrek</h1>
+        <p class="lede" data-i18n="hero.lede">Étudiant en génie logiciel à l'Université Laval. Je construis des applications web full-stack et des backends bien testés, en C#, Java et TypeScript.</p>
+        <p class="avail" data-i18n="hero.avail">Disponible à temps partiel dès maintenant (environ 15 h par semaine, à Québec ou à distance) et pour un stage crédité à l'été 2027.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="assets/CV_Samy_Mouchrek_FR.pdf" download data-cv data-i18n="hero.cv">Télécharger mon CV</a>
+          <a class="btn btn-quiet" href="mailto:mouchreksamy@gmail.com" data-i18n="hero.mail">M'écrire</a>
         </div>
-    </header>
-
-    <section id="projects" class="projects-section">
-        <h2 class="section-title">Mes Projets</h2>
-
-        <div class="projects-grid">
-
-            <a href="https://github.com/samy623/EchoProtocol" target="_blank" class="card-link reveal">
-                <div class="project-card">
-                    <div class="card-header">
-                        <i class="fas fa-ghost icon-project"></i>
-                        <div class="links">
-                            <i class="fab fa-github"></i>
-                        </div>
-                    </div>
-                    <h3>Echo Protocol (En cours)</h3>
-                    <p class="tech-stack"><span>C++</span><span>Unreal Engine 5</span><span>AI / WFC</span></p>
-                    <p class="description">
-                        Jeu d'infiltration procédural. Développement d'une IA comportementale (Behavior Trees) et génération de niveaux via l'algorithme Wave Function Collapse.
-                    </p>
-                </div>
-            </a>
-
-            <a href="https://github.com/samy623/HeatMyFloor-Portfolio" target="_blank" class="card-link reveal">
-        <div class="project-card">
-            <div class="card-header">
-                <i class="fas fa-temperature-high icon-project"></i>
-                <div class="links">
-                    <i class="fab fa-github"></i>
-                </div>
-            </div>
-            <h3>HeatMyFloor</h3>
-            <p class="tech-stack"><span>Java</span><span>MVC</span><span>Algorithmes</span></p>
-            <p class="description">
-                Logiciel de bureau pour la planification de planchers chauffants. Architecture MVC robuste, Design Patterns et algorithmes de graphes pour l'optimisation.
-            </p>
-        </div>
-    </a>
-
-                <a href="https://github.com/samy623/Systeme-Electoral-Showcase" target="_blank" class="card-link reveal">
-        <div class="project-card">
-            <div class="card-header">
-                <i class="fas fa-vote-yea icon-project"></i>
-                <div class="links">
-                    <i class="fab fa-github"></i>
-                </div>
-            </div>
-            <h3>Système Électoral</h3>
-            <p class="tech-stack"><span>C++</span><span>Backend</span><span>POO</span></p>
-            <p class="description">
-                Backend de gestion électorale sécurisé. Gestion avancée de la mémoire (Smart Pointers), polymorphisme et validation stricte des données.
-            </p>
-        </div>
-    </a>
-
-        </div>
+      </div>
+      <figure class="wire" aria-hidden="true">
+        <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="var(--trame)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="480" height="360" fill="url(#grid)"/>
+          <rect x="100" y="0" width="100" height="100" class="obstacle"/>
+          <rect x="280" y="240" width="100" height="120" class="obstacle"/>
+          <path class="wire-path" d="M20 360 L20 340 L20 20 L40 20 L40 340 L60 340 L60 20 L80 20 L80 340 L100 340 L100 120 L120 120 L120 340 L140 340 L140 120 L160 120 L160 340 L180 340 L180 120 L200 120 L200 340 L220 340 L220 20 L240 20 L240 340 L260 340 L260 20 L280 20 L280 220 L300 220 L300 20 L320 20 L320 220 L340 220 L340 20 L360 20 L360 220 L380 220 L380 20 L400 20 L400 340 L420 340 L420 20 L440 20 L440 340 L460 340 L460 20"/>
+          <rect x="10" y="346" width="20" height="14" class="thermostat"/>
+        </svg>
+        <figcaption data-i18n="hero.caption">Un fil chauffant qui couvre toute la pièce à pas constant en contournant les meubles, comme dans mon projet HeatMyFloor.</figcaption>
+      </figure>
     </section>
 
-    <section id="contact" class="contact-section">
-        <h2>Travaillons ensemble</h2>
-        <p>À la recherche d'un stage pour l'Été 2026. Disponible dès maintenant pour du temps partiel.</p>
-        <a href="mailto:mouchreksamy@gmail.com" class="btn primary">mouchreksamy@gmail.com</a>
-
-        <div class="socials">
-            <a href="https://www.linkedin.com/in/samymouchrek/" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/samy623" target="_blank"><i class="fab fa-github"></i></a>
+    <!-- EXPÉRIENCE -->
+    <section class="block" id="experience" aria-labelledby="exp-title">
+      <h2 id="exp-title" data-i18n="exp.title">Expérience</h2>
+      <article class="job">
+        <div class="job-head">
+          <h3 data-i18n="exp.role">Stagiaire développeur full-stack, TAQA Morocco</h3>
+          <p class="when" data-i18n="exp.when">Mai à juillet 2026, Casablanca</p>
         </div>
+        <img class="shot" src="assets/taqa-accueil.jpg" width="1600" height="877" loading="lazy"
+             alt="Accueil de la Boîte à outils Microsoft 365 développée chez TAQA Morocco" data-i18n-alt="exp.alt">
+        <div class="job-body">
+          <p data-i18n="exp.p1">TAQA Morocco est le premier producteur privé d'électricité au Maroc. J'y ai conçu et développé seul un portail de formation interne, aujourd'hui intégré à l'intranet et accessible aux quelque 830 employés.</p>
+          <ul class="facts">
+            <li data-i18n="exp.f1">API REST en C# .NET 8 avec Entity Framework Core, interface en Vue.js, base PostgreSQL conteneurisée avec Docker.</li>
+            <li data-i18n="exp.f2">Vidéos jusqu'à 500 Mo stockées hors de la base pour garder l'API rapide.</li>
+            <li data-i18n="exp.f3">Tableau de bord administrateur : taux d'achèvement, résultats aux quiz, progression par domaine.</li>
+            <li data-i18n="exp.f4">Cinq parcours Microsoft 365 publiés (32 leçons) et formations animées auprès des employés.</li>
+          </ul>
+          <p class="grade" data-i18n="exp.grade">Évaluation de ma superviseure : 45 sur 45.</p>
+          <a class="more" href="https://github.com/samy623/TAQA-Boite-Outils-Showcase" data-i18n="exp.link">Voir la vitrine du projet sur GitHub</a>
+        </div>
+      </article>
     </section>
 
-    <footer>
-        <p>&copy; 2026 Samy Mouchrek. Hébergé sur GitHub Pages.</p>
-    </footer>
+    <!-- PROJETS -->
+    <section class="block" id="projets" aria-labelledby="proj-title">
+      <h2 id="proj-title" data-i18n="proj.title">Projets</h2>
 
+      <article class="project">
+        <figure class="visual visual-hex" aria-hidden="true">
+          <svg viewBox="0 0 400 260">
+            <polygon class="hex-outer" points="100,20 300,20 380,130 300,240 100,240 20,130"/>
+            <polygon class="hex-inner" points="150,75 250,75 295,130 250,185 150,185 105,130"/>
+            <text x="200" y="125" class="hex-core">domain</text>
+            <text x="200" y="145" class="hex-sub">application</text>
+            <text x="200" y="45" class="hex-edge">interfaces / REST</text>
+            <text x="200" y="225" class="hex-edge">infrastructure / SQLite</text>
+          </svg>
+        </figure>
+        <div class="project-text">
+          <h3 data-i18n="p1.title">L'Auberge et le Consulat</h3>
+          <p class="meta" data-i18n="p1.meta">Projet de session GLO-4002, équipe de 9, automne 2026. Java 25, Jersey, SQLite, React, Docker.</p>
+          <p data-i18n="p1.body">Deux services REST en architecture hexagonale qui s'échangent un journal de nuit. J'ai développé le service Consulat, livré la réservation de chambre privative de bout en bout (domaine, persistance, endpoint, formulaire React) et mené le refactoring de la persistance. Tout le code est développé par les tests, avec JUnit et Mockito.</p>
+          <a class="more" href="https://github.com/samy623/Auberge-Consulat-Showcase" data-i18n="proj.link">Voir la vitrine sur GitHub</a>
+        </div>
+      </article>
 
-    <script>
-        // On sélectionne tous les éléments qui ont la classe "reveal"
-        const reveals = document.querySelectorAll(".reveal");
+      <article class="project">
+        <figure class="visual">
+          <img src="assets/heatmyfloor.jpg" width="1600" height="858" loading="lazy"
+               alt="Plan de pièce dans HeatMyFloor, avec le fil chauffant qui contourne les meubles" data-i18n-alt="p2.alt">
+        </figure>
+        <div class="project-text">
+          <h3>HeatMyFloor</h3>
+          <p class="meta" data-i18n="p2.meta">Projet de session GLO-2004, équipe de 5, automne 2025. Java, Swing, Java2D.</p>
+          <p data-i18n="p2.body">Logiciel de bureau pour planifier un plancher chauffant. J'ai écrit l'algorithme qui génère le tracé du fil en contournant les meubles et les zones interdites, l'annuler/rétablir (patron Command) et la saisie en pieds et pouces fractionnaires.</p>
+          <a class="more" href="https://github.com/samy623/HeatMyFloor-Portfolio" data-i18n="proj.link">Voir la vitrine sur GitHub</a>
+        </div>
+      </article>
 
-        // On crée l'observateur
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                // Si l'élément entre dans l'écran
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-                }
-            });
-        }, {
-            threshold: 0.1 // L'animation se lance quand 10% de l'élément est visible
-        });
+      <article class="project">
+        <figure class="visual visual-graph" aria-hidden="true">
+          <svg viewBox="0 0 400 260">
+            <g class="edges">
+              <line x1="50" y1="60" x2="160" y2="40"/><line x1="160" y1="40" x2="270" y2="70"/>
+              <line x1="270" y1="70" x2="350" y2="150"/><line x1="50" y1="60" x2="110" y2="160"/>
+              <line x1="110" y1="160" x2="220" y2="150"/><line x1="220" y1="150" x2="350" y2="150"/>
+              <line x1="110" y1="160" x2="170" y2="230"/><line x1="170" y1="230" x2="300" y2="225"/>
+              <line x1="300" y1="225" x2="350" y2="150"/><line x1="160" y1="40" x2="220" y2="150"/>
+            </g>
+            <polyline class="route" points="50,60 110,160 220,150 350,150"/>
+            <g class="nodes">
+              <circle cx="50" cy="60" r="8"/><circle cx="160" cy="40" r="6"/><circle cx="270" cy="70" r="6"/>
+              <circle cx="110" cy="160" r="6"/><circle cx="220" cy="150" r="6"/><circle cx="350" cy="150" r="8"/>
+              <circle cx="170" cy="230" r="6"/><circle cx="300" cy="225" r="6"/>
+            </g>
+          </svg>
+        </figure>
+        <div class="project-text">
+          <h3 data-i18n="p3.title">Entrepôt automatisé</h3>
+          <p class="meta" data-i18n="p3.meta">Projet de cours. C++, STL.</p>
+          <p data-i18n="p3.body">Simulation d'une flotte de robots autonomes dans un entrepôt dynamique. Les trajets sont calculés avec Dijkstra sur un graphe, et la mémoire est gérée avec des pointeurs intelligents.</p>
+          <a class="more" href="https://github.com/samy623/Entrepot-Automatique-Showcase" data-i18n="proj.link">Voir la vitrine sur GitHub</a>
+        </div>
+      </article>
 
-        // On lance l'observation sur chaque carte
-        reveals.forEach((element) => {
-            observer.observe(element);
-        });
-    </script>
+      <aside class="wip">
+        <h3 data-i18n="p4.title">En cours : Echo Protocol</h3>
+        <p data-i18n="p4.body">Prototype personnel de jeu d'infiltration sous Unreal Engine 5, en C++. Je m'en sers pour apprendre les Behavior Trees et la génération procédurale (Wave Function Collapse). Le dépôt contient pour l'instant la base du projet.</p>
+        <a class="more" href="https://github.com/samy623/EchoProtocol" data-i18n="p4.link">Suivre le dépôt</a>
+      </aside>
+    </section>
 
+    <!-- FORMATION / COMPÉTENCES -->
+    <section class="block two" aria-label="Formation et compétences" data-i18n-aria="edu.aria">
+      <div>
+        <h2 data-i18n="edu.title">Formation</h2>
+        <p data-i18n="edu.body">Baccalauréat en génie logiciel, Université Laval. Fin prévue en avril 2028.</p>
+        <p class="meta" data-i18n="edu.courses">Développement d'applications Web, Qualité et métriques du logiciel, Génie logiciel orienté objet, Bases de données, Sécurité des applications Web (hiver 2027).</p>
+      </div>
+      <div>
+        <h2 data-i18n="skills.title">Outils</h2>
+        <dl class="skills">
+          <dt data-i18n="skills.lang">Langages</dt><dd>Java, C#, C++, TypeScript, Python, SQL</dd>
+          <dt>Frameworks</dt><dd>.NET 8, Entity Framework Core, Vue.js, React, Jersey</dd>
+          <dt data-i18n="skills.tools">Données et outils</dt><dd>PostgreSQL, SQLite, Docker, Git, Maven, JUnit, Mockito</dd>
+          <dt data-i18n="skills.langs">Langues</dt><dd data-i18n="skills.langsv">Français et anglais</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2 data-i18n="contact.title">On en parle ?</h2>
+    <p data-i18n="contact.body">Je cherche un stage pour l'été 2027 et du temps partiel dès maintenant.</p>
+    <p class="contact-links">
+      <a href="mailto:mouchreksamy@gmail.com">mouchreksamy@gmail.com</a>
+      <a href="https://www.linkedin.com/in/samymouchrek/">LinkedIn</a>
+      <a href="https://github.com/samy623">GitHub</a>
+      <a href="assets/CV_Samy_Mouchrek_FR.pdf" download data-cv data-i18n="contact.cv">CV (PDF)</a>
+    </p>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
