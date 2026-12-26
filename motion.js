@@ -18,7 +18,11 @@
      puis le fil fait le tour de cet arbre : il passe partout, à pas constant de 20,
      sans jamais se croiser, et revient au thermostat. */
   function heatingWire(svg) {
-    const COLS = 12, ROWS = 9, CELL = 40, HALF = CELL / 2;
+    // Sur grand écran, la pièce s'élargit au lieu de grandir en hauteur.
+    const large = window.matchMedia("(min-width: 1100px)").matches;
+    const COLS = large ? 16 : 12, ROWS = 9, CELL = 40, HALF = CELL / 2;
+    const WIDTH = COLS * CELL, HEIGHT = ROWS * CELL;
+    svg.setAttribute("viewBox", `0 0 ${WIDTH} ${HEIGHT}`);
     const furnitureLayer = svg.querySelector(".furniture");
     const base = svg.querySelector(".wire-path");
     const heat = svg.querySelector(".wire-heat");
@@ -26,8 +30,8 @@
 
     const pieces = [
       { kind: "sofa", fr: "Canapé", en: "Sofa", c: 2, r: 0, w: 3, h: 2 },
-      { kind: "bed", fr: "Lit", en: "Bed", c: 9, r: 1, w: 2, h: 3 },
-      { kind: "table", fr: "Table", en: "Table", c: 5, r: 5, w: 2, h: 2 }
+      { kind: "bed", fr: "Lit", en: "Bed", c: large ? 13 : 9, r: 1, w: 2, h: 3 },
+      { kind: "table", fr: "Table", en: "Table", c: large ? 8 : 5, r: 5, w: 2, h: 2 }
     ];
 
     const key = (c, r) => r * COLS + c;
@@ -168,7 +172,7 @@
       let grab = null;
       const toRoom = e => {
         const box = svg.getBoundingClientRect();
-        return [(e.clientX - box.left) * 480 / box.width, (e.clientY - box.top) * 360 / box.height];
+        return [(e.clientX - box.left) * WIDTH / box.width, (e.clientY - box.top) * 360 / box.height];
       };
       g.addEventListener("touchstart", e => e.preventDefault(), { passive: false });
       g.addEventListener("pointerdown", e => {
@@ -184,8 +188,8 @@
       g.addEventListener("pointermove", e => {
         if (!grab) return;
         const [mx, my] = toRoom(e);
-        const x = Math.max(0, Math.min(480 - p.w * CELL, mx - grab[0]));
-        const y = Math.max(0, Math.min(360 - p.h * CELL, my - grab[1]));
+        const x = Math.max(0, Math.min(WIDTH - p.w * CELL, mx - grab[0]));
+        const y = Math.max(0, Math.min(HEIGHT - p.h * CELL, my - grab[1]));
         place(p, x, y);
         moveTo(p, Math.round(x / CELL), Math.round(y / CELL));
       });
