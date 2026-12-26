@@ -172,7 +172,9 @@
       };
       g.addEventListener("touchstart", e => e.preventDefault(), { passive: false });
       g.addEventListener("pointerdown", e => {
+        if (grab) return; // un second doigt ne reprend pas le meuble
         touched = true;
+        g.classList.remove("clavier");
         const [x, y] = toRoom(e);
         grab = [x - p.c * CELL, y - p.r * CELL];
         g.setPointerCapture(e.pointerId);
@@ -200,6 +202,7 @@
         if (!d) return;
         e.preventDefault();
         touched = true;
+        g.classList.add("clavier");
         if (moveTo(p, p.c + d[0], p.r + d[1])) place(p);
       });
     }
@@ -209,7 +212,8 @@
       touched = true;
       for (const p of pieces) {
         for (let essai = 0; essai < 60; essai++) {
-          const c = Math.floor(Math.random() * (COLS - p.w + 1)), r = Math.floor(Math.random() * (ROWS - p.h + 1));
+          p.node.classList.remove("clavier");
+        const c = Math.floor(Math.random() * (COLS - p.w + 1)), r = Math.floor(Math.random() * (ROWS - p.h + 1));
           if (moveTo(p, c, r)) break;
         }
         place(p);
@@ -218,6 +222,7 @@
 
     draw();
     onLangChange(showReadout);
+    new IntersectionObserver(([e]) => svg.classList.toggle("pause", !e.isIntersecting)).observe(svg);
 
     // Au chargement : le fil se trace, puis le canapé se déplace seul pour montrer que tout est interactif.
     if (!calm.matches) {

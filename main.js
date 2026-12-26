@@ -14,10 +14,9 @@ const EN = {
   "hero.shuffle": "Shuffle the furniture",
   "hero.caption": "The wire covers the whole floor without crossing itself.",
   "nav.label": "Main navigation",
-  "k.1": "employees have access to my portal at TAQA",
-  "k.2": "on my internship evaluation",
-  "k.n3": "1,300+",
-  "k.3": "automated tests on my game",
+  "k.1": "A portal delivered solo for 830 employees.",
+  "k.2": "45 out of 45 on the internship evaluation.",
+  "k.3": "A game checked by more than 1,300 tests.",
   "exp.shots": "Portal screenshots",
   "exp.title": "Experience",
   "exp.role": "Full-stack developer intern, TAQA Morocco",
@@ -72,10 +71,7 @@ const EN = {
   "skills.langs": "Spoken",
   "skills.langsv": "French and English",
   "contact.title": "Let's talk",
-  "contact.body": "I'm looking for a summer 2027 internship and part-time work starting now.",
-  "contact.mail": "Email",
-  "contact.cvlabel": "Resume",
-  "contact.cv": "Download (PDF)"
+  "contact.body": "I'm looking for a summer 2027 internship and part-time work starting now."
 };
 
 // Liens vers les vitrines : version française dans href, version anglaise dans data-href-en.

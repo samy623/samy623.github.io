@@ -2,6 +2,7 @@
 (() => {
   const scene = document.getElementById("scene");
   if (!scene) return;
+  const dark = scene.querySelector(".noir");
   const image = document.getElementById("scene-img");
   const power = document.getElementById("courant");
   const hint = document.querySelector(".jeu-aide");
@@ -21,8 +22,8 @@
   let current = 0, lit = calm.matches, steered = false;
 
   const aim = (x, y) => {
-    scene.style.setProperty("--x", x + "%");
-    scene.style.setProperty("--y", y + "%");
+    dark.style.setProperty("--x", x + "%");
+    dark.style.setProperty("--y", y + "%");
   };
 
   const buttons = places.map((p, i) => {
