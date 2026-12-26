@@ -204,6 +204,18 @@
       });
     }
 
+    // Mélange : chaque meuble part vers une place valide tirée au hasard.
+    document.getElementById("melanger").addEventListener("click", () => {
+      touched = true;
+      for (const p of pieces) {
+        for (let essai = 0; essai < 60; essai++) {
+          const c = Math.floor(Math.random() * (COLS - p.w + 1)), r = Math.floor(Math.random() * (ROWS - p.h + 1));
+          if (moveTo(p, c, r)) break;
+        }
+        place(p);
+      }
+    });
+
     draw();
     onLangChange(showReadout);
 
@@ -333,7 +345,7 @@
 
     function report() {
       if (!last) {
-        readout.textContent = isEn() ? "Pick an intersection to send the orange robot." : "Choisissez une intersection pour y envoyer le robot orange.";
+        readout.textContent = isEn() ? "Or pick an intersection on the map." : "Ou choisissez une intersection sur le plan.";
       } else {
         const [seen, steps] = last;
         readout.textContent = isEn()
@@ -421,11 +433,15 @@
         dots.forEach(d => d.classList.remove("goal"));
       }
       // Tant que personne n'a cliqué, le robot choisit lui-même ses destinations.
-      if (target < 0 && !touched && (rest += dt) > 1.4) {
-        const far = nodes.filter(n => Math.abs(n.c - nodes[hero.at].c) + Math.abs(n.r - nodes[hero.at].r) >= 3);
-        go(far[Math.floor(Math.random() * far.length)].id);
-      }
+      if (target < 0 && !touched && (rest += dt) > 1.4) go(farFrom());
     }
+
+    const farFrom = () => {
+      const at = nodes[hero.to >= 0 ? hero.to : hero.at];
+      const far = nodes.filter(n => Math.abs(n.c - at.c) + Math.abs(n.r - at.r) >= 3);
+      return far[Math.floor(Math.random() * far.length)].id;
+    };
+    document.getElementById("bot-go").addEventListener("click", () => { touched = true; go(farFrom()); });
 
     hero.pending = -1;
     bots.forEach(pose);

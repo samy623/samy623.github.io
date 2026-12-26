@@ -15,7 +15,7 @@
     { file: "atelier", fr: "Atelier de l'électricien, avec établi et outils au mur", en: "The electrician's workshop, with a bench and tools on the wall", x: 46, y: 36 },
     { file: "generateur", fr: "Salle du générateur et son armoire de commande", en: "The generator room and its control cabinet", x: 40, y: 42 },
     { file: "monte-charge", fr: "Cabine du monte-charge en bois et en grilles, avec une vieille télé", en: "Freight elevator cabin in wood and steel grilles, with an old TV", x: 20, y: 38 },
-    { file: "commandes", fr: "Page des commandes, dans le style d'un magnétoscope", en: "Controls page, in the style of a VCR", screen: true }
+    { file: "comptoir", fr: "Comptoir d'accueil, avec une boîte de piles et un téléphone", en: "Front counter, with a box of batteries and a phone", x: 40, y: 45 }
   ];
 
   let current = 0, lit = calm.matches, steered = false;
@@ -40,17 +40,16 @@
   function show() {
     const p = places[current];
     image.src = `assets/jeu/${p.file}.jpg`;
-    if (!p.screen) aim(p.x, p.y);
+    aim(p.x, p.y);
     render();
   }
 
   function render() {
-    const p = places[current], l = lang(), clear = lit || !!p.screen;
+    const p = places[current], l = lang();
     image.alt = p[l];
-    scene.classList.toggle("claire", clear);
+    scene.classList.toggle("claire", lit);
     if (!lit) scene.classList.remove("allume");
-    power.disabled = !!p.screen;
-    hint.hidden = clear;
+    hint.hidden = lit;
     power.setAttribute("aria-pressed", lit);
     power.textContent = l === "en"
       ? (lit ? "Cut the power" : "Restore the power")
@@ -83,7 +82,7 @@
     let frame = 0;
     const sway = t => {
       const p = places[current];
-      if (!steered && !lit && !p.screen) aim(p.x + Math.sin(t / 2300) * 16, p.y + Math.sin(t / 1700) * 6);
+      if (!steered && !lit) aim(p.x + Math.sin(t / 2300) * 16, p.y + Math.sin(t / 1700) * 6);
       frame = requestAnimationFrame(sway);
     };
     new IntersectionObserver(([e]) => {

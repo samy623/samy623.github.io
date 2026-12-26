@@ -12,21 +12,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-26">
+  <link rel="stylesheet" href="style.css?v=2026-12-27">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 
   <header class="top">
     <a class="mark" href="#">Samy Mouchrek</a>
-    <nav aria-label="Navigation principale">
+    <nav aria-label="Navigation principale" data-i18n-aria="nav.label">
       <a href="#experience" data-i18n="nav.exp">Expérience</a>
-      <a href="#formation" data-i18n="nav.edu">Formation</a>
       <a href="#projets" data-i18n="nav.projects">Projets</a>
+      <a href="#formation" data-i18n="nav.edu">Formation</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
-      <button class="lang" type="button" id="lang-toggle" aria-label="Switch to English">EN</button>
     </nav>
+    <div class="reglages">
+      <button class="lumiere" type="button" id="lumiere" aria-pressed="false">Éteindre</button>
+      <button class="lang" type="button" id="lang-toggle" aria-label="Switch to English">EN</button>
+    </div>
   </header>
+  <div class="nuit-page" aria-hidden="true"></div>
 
   <main id="main">
     <!-- HERO -->
@@ -40,7 +44,7 @@
           <a class="btn btn-quiet" href="mailto:mouchreksamy@gmail.com" data-i18n="hero.mail">M'écrire</a>
         </div>
       </div>
-      <figure class="wire">
+      <figure class="wire" id="plan">
         <svg id="wire-demo" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Plan d'une pièce avec fil chauffant et meubles déplaçables" data-i18n-aria="hero.demo">
           <defs>
             <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -53,69 +57,61 @@
           <rect x="3" y="346" width="34" height="14" class="thermostat"/>
           <g class="furniture"></g>
         </svg>
-        <figcaption><strong data-i18n="hero.try">Déplacez les meubles.</strong> <span data-i18n="hero.caption">Le fil chauffant recalcule son tracé pour couvrir tout le sol sans se croiser, une idée tirée de mon projet HeatMyFloor.</span> <span class="readout" id="wire-readout"></span></figcaption>
+        <figcaption class="barre">
+          <button type="button" class="action" id="melanger" data-i18n="hero.shuffle">Mélanger les meubles</button>
+          <p><strong data-i18n="hero.try">Ou déplacez-les vous-même.</strong> <span data-i18n="hero.caption">Le fil recouvre tout le sol sans se croiser.</span> <span class="readout" id="wire-readout"></span></p>
+        </figcaption>
       </figure>
     </section>
+
+    <!-- SOUBASSEMENT : chiffres clés -->
+    <ul class="soubassement">
+      <li><b>830</b> <span data-i18n="k.1">employés ont accès à mon portail chez TAQA</span></li>
+      <li><b>45/45</b> <span data-i18n="k.2">à l'évaluation de mon stage</span></li>
+      <li><b data-i18n="k.n3">1 300+</b> <span data-i18n="k.3">tests automatisés sur mon jeu</span></li>
+    </ul>
 
     <!-- EXPÉRIENCE -->
     <section class="block" id="experience" aria-labelledby="exp-title">
       <h2 id="exp-title" data-i18n="exp.title">Expérience</h2>
-      <article class="job">
-        <div class="job-head">
-          <h3 data-i18n="exp.role">Stagiaire développeur full-stack, TAQA Morocco</h3>
-          <p class="when" data-i18n="exp.when">Mai à juillet 2026, Casablanca</p>
+      <article class="fiche-projet">
+        <div class="visuel">
+          <img class="ecran" id="taqa-img" src="assets/taqa-catalogue.jpg" width="1600" height="856" alt="">
+          <div class="barre"><p id="taqa-legende"></p></div>
+          <div class="vignettes quatre" id="taqa-vignettes" role="group" aria-label="Captures du portail" data-i18n-aria="exp.shots"></div>
         </div>
-        <img class="shot" src="assets/taqa-catalogue.jpg" width="1600" height="856" loading="lazy"
-             alt="Catalogue des formations de la Boîte à outils Microsoft 365, filtrable par domaine, développée chez TAQA Morocco" data-i18n-alt="exp.alt">
-        <div class="job-body">
+        <div class="texte">
+          <h3 data-i18n="exp.role">Stagiaire développeur full-stack, TAQA Morocco</h3>
+          <p class="meta" data-i18n="exp.when">Mai à juillet 2026, Casablanca</p>
           <p data-i18n="exp.p1">TAQA Morocco est le premier producteur privé d'électricité au Maroc. J'y ai conçu et développé seul un portail de formation interne, déployé sur le serveur interne de l'entreprise et accessible aux quelque 830 employés (intégration au portail intranet en cours).</p>
-          <ul class="facts">
+          <ul>
             <li data-i18n="exp.f1">API REST en C# .NET 8 avec Entity Framework Core, interface en Vue.js, base PostgreSQL conteneurisée avec Docker.</li>
             <li data-i18n="exp.f2">Vidéos jusqu'à 500 Mo stockées hors de la base pour garder l'API rapide.</li>
             <li data-i18n="exp.f3">Tableau de bord administrateur : taux d'achèvement, résultats aux quiz, progression par domaine.</li>
             <li data-i18n="exp.f4">Cinq parcours Microsoft 365 publiés (32 leçons) et formations animées auprès des employés.</li>
           </ul>
-          <p class="grade" data-i18n="exp.grade">Évaluation de ma superviseure : 45 sur 45.</p>
           <a class="more" href="https://github.com/samy623/TAQA-Boite-Outils-Showcase" data-href-en="https://github.com/samy623/TAQA-Toolbox-Showcase" data-i18n="exp.link">Voir la vitrine du projet sur GitHub</a>
         </div>
       </article>
-    </section>
-
-    <!-- FORMATION / COMPÉTENCES -->
-    <section class="block two" id="formation" aria-label="Formation et compétences" data-i18n-aria="edu.aria">
-      <div>
-        <h2 data-i18n="edu.title">Formation</h2>
-        <p data-i18n="edu.body">Baccalauréat en génie logiciel, Université Laval. Fin prévue en avril 2028.</p>
-        <p class="meta" data-i18n="edu.courses">Développement d'applications Web, Qualité et métriques du logiciel, Génie logiciel orienté objet, Bases de données, Sécurité des applications Web (hiver 2027).</p>
-      </div>
-      <div>
-        <h2 data-i18n="skills.title">Outils</h2>
-        <dl class="skills">
-          <dt data-i18n="skills.lang">Langages</dt><dd>Java, C#, C++, TypeScript, Python, SQL</dd>
-          <dt>Frameworks</dt><dd>.NET 8, Entity Framework Core, Vue.js, React, Jersey</dd>
-          <dt data-i18n="skills.tools">Données et outils</dt><dd>PostgreSQL, SQLite, Docker, Git, Maven, JUnit, Mockito, Unreal Engine 5</dd>
-          <dt data-i18n="skills.langs">Langues</dt><dd data-i18n="skills.langsv">Français et anglais</dd>
-        </dl>
-      </div>
     </section>
 
     <!-- PROJETS -->
     <section class="block" id="projets" aria-labelledby="proj-title">
       <h2 id="proj-title" data-i18n="proj.title">Projets</h2>
 
-      <div class="jeu" id="jeu" aria-labelledby="jeu-title" role="group">
-        <div class="jeu-scene">
+      <div class="fiche-projet jeu" id="jeu" aria-labelledby="jeu-title" role="group">
+        <div class="visuel">
           <div class="scene" id="scene">
             <img id="scene-img" src="assets/jeu/bureaux.jpg" width="1280" height="720" alt="Bureaux vides aux cloisons grises, sous des néons">
             <div class="noir" aria-hidden="true"></div>
           </div>
-          <div class="jeu-barre">
-            <button type="button" class="courant" id="courant" aria-pressed="false">Rétablir le courant</button>
-            <p class="jeu-aide" data-i18n="jeu.hint">Déplacez la lampe sur l'image.</p>
+          <div class="barre">
+            <button type="button" class="action" id="courant" aria-pressed="false">Rétablir le courant</button>
+            <p class="jeu-aide aide" data-i18n="jeu.hint">Déplacez la lampe sur l'image.</p>
           </div>
           <div class="vignettes" id="vignettes" role="group" aria-label="Lieux du jeu" data-i18n-aria="jeu.places"></div>
         </div>
-        <div class="jeu-texte">
+        <div class="texte">
           <h3 id="jeu-title">Nobody Should Stay Alone</h3>
           <p class="jeu-pitch" data-i18n="jeu.pitch">1993. Ray descend seul, de nuit, dans les bureaux abandonnés d'Aldren. Le courant est coupé, et une seule zone peut être éclairée à la fois.</p>
           <dl class="fiche">
@@ -147,18 +143,25 @@
         </div>
       </div>
 
-      <article class="project">
-        <figure class="visual visual-hex" aria-hidden="true">
-          <svg viewBox="0 0 400 260">
-            <polygon class="hex-outer" points="100,20 300,20 380,130 300,240 100,240 20,130"/>
-            <polygon class="hex-inner" points="150,75 250,75 295,130 250,185 150,185 105,130"/>
-            <text x="200" y="125" class="hex-core">domain</text>
-            <text x="200" y="145" class="hex-sub">application</text>
-            <text x="200" y="45" class="hex-edge">interfaces / REST</text>
-            <text x="200" y="225" class="hex-edge">infrastructure / SQLite</text>
+      <article class="fiche-projet">
+        <div class="visuel">
+          <svg class="ecran" id="hexa" viewBox="0 0 480 300" role="img" aria-label="Architecture hexagonale : REST, application, domaine, SQLite" data-i18n-aria="p1.demo">
+            <polygon class="couche" data-couche="rest" points="130,14 350,14 432,150 350,286 130,286 48,150"/>
+            <polygon class="couche" data-couche="app" points="172,66 308,66 360,150 308,234 172,234 120,150"/>
+            <polygon class="couche coeur" data-couche="dom" points="204,106 276,106 303,150 276,194 204,194 177,150"/>
+            <text x="240" y="45" data-i18n="hex.rest">interfaces REST</text>
+            <text x="240" y="92">application</text>
+            <text x="240" y="143" class="fort" data-i18n="hex.dom">domaine</text>
+            <text x="240" y="266">SQLite</text>
+            <g class="jeton" id="jeton"><circle r="11"/><path d="M-4.5 0h9M1 -3.5L4.5 0L1 3.5"/></g>
           </svg>
-        </figure>
-        <div class="project-text">
+          <div class="barre">
+            <button type="button" class="action" id="hexa-ok" data-i18n="hex.ok">Réserver une chambre</button>
+            <button type="button" class="action seconde" id="hexa-non" data-i18n="hex.bad">Envoyer une demande invalide</button>
+            <p class="aide" id="hexa-etat" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="texte">
           <h3 data-i18n="p1.title">L'Auberge et le Consulat</h3>
           <p class="meta" data-i18n="p1.meta">Projet de session GLO-4002, équipe de 9, automne 2026. Java 25, Jersey, SQLite, React, Docker.</p>
           <p data-i18n="p1.body">Deux services REST en architecture hexagonale qui s'échangent un journal de nuit. J'ai développé le service Consulat, livré la réservation de chambre privative de bout en bout (domaine, persistance, endpoint, formulaire React) et mené le refactoring de la persistance. Tout le code est développé par les tests, avec JUnit et Mockito.</p>
@@ -166,12 +169,16 @@
         </div>
       </article>
 
-      <article class="project">
-        <figure class="visual">
-          <img src="assets/heatmyfloor.jpg" width="1600" height="858" loading="lazy"
+      <article class="fiche-projet">
+        <div class="visuel">
+          <img class="ecran" src="assets/heatmyfloor.jpg" width="1600" height="858" loading="lazy"
                alt="Plan de pièce dans HeatMyFloor, avec le fil chauffant qui contourne les meubles" data-i18n-alt="p2.alt">
-        </figure>
-        <div class="project-text">
+          <div class="barre">
+            <a class="action" href="#plan" data-i18n="p2.try">Essayer le tracé du fil</a>
+            <p class="aide" data-i18n="p2.hint">La version simplifiée est en haut de la page.</p>
+          </div>
+        </div>
+        <div class="texte">
           <h3>HeatMyFloor</h3>
           <p class="meta" data-i18n="p2.meta">Projet de session GLO-2004, équipe de 5, automne 2025. Java, Swing, Java2D.</p>
           <p data-i18n="p2.body">Logiciel de bureau pour planifier un plancher chauffant. J'ai écrit l'algorithme qui génère le tracé du fil en contournant les meubles et les zones interdites, l'annuler/rétablir (patron Command) et la saisie en pieds et pouces fractionnaires.</p>
@@ -179,24 +186,47 @@
         </div>
       </article>
 
-      <article class="project">
-        <figure class="demo">
-          <svg class="visual visual-bots" id="bot-demo" viewBox="0 0 400 300" role="group" aria-label="Plan d'entrepôt : choisir une intersection y envoie le robot" data-i18n-aria="p3.demo">
+      <article class="fiche-projet">
+        <div class="visuel">
+          <svg class="ecran visual-bots" id="bot-demo" viewBox="0 0 400 300" role="group" aria-label="Plan d'entrepôt : choisir une intersection y envoie le robot" data-i18n-aria="p3.demo">
             <g class="shelves"></g>
             <g class="aisles"></g>
             <polyline class="route"/>
             <g class="stops"></g>
             <g class="bots"></g>
           </svg>
-          <figcaption id="bot-readout"></figcaption>
-        </figure>
-        <div class="project-text">
+          <div class="barre">
+            <button type="button" class="action" id="bot-go" data-i18n="p3.go">Envoyer le robot</button>
+            <p class="aide" id="bot-readout"></p>
+          </div>
+        </div>
+        <div class="texte">
           <h3 data-i18n="p3.title">Entrepôt automatisé</h3>
           <p class="meta" data-i18n="p3.meta">Projet de cours. C++, STL.</p>
           <p data-i18n="p3.body">Simulation d'une flotte de robots autonomes dans un entrepôt dynamique. Les trajets sont calculés avec Dijkstra sur un graphe, et la mémoire est gérée avec des pointeurs intelligents.</p>
           <a class="more" href="https://github.com/samy623/Entrepot-Automatique-Showcase" data-href-en="https://github.com/samy623/Automated-Warehouse-Showcase" data-i18n="proj.link">Voir la vitrine sur GitHub</a>
         </div>
       </article>
+    </section>
+    <!-- FORMATION / COMPÉTENCES -->
+    <section class="block" id="formation" aria-label="Formation et compétences" data-i18n-aria="edu.aria">
+      <h2 data-i18n="edu.title">Formation</h2>
+      <div class="fiche-projet formation">
+      <div class="texte">
+        <h3 data-i18n="edu.body">Baccalauréat en génie logiciel</h3>
+        <p data-i18n="edu.where">Université Laval. Fin prévue en avril 2028.</p>
+        <p class="meta" data-i18n="edu.courses">Développement d'applications Web, Qualité et métriques du logiciel, Génie logiciel orienté objet, Bases de données, Sécurité des applications Web (hiver 2027).</p>
+      </div>
+      <div class="texte">
+        <h3 data-i18n="skills.title">Outils</h3>
+        <dl class="skills">
+          <dt data-i18n="skills.lang">Langages</dt><dd>Java, C#, C++, TypeScript, Python, SQL</dd>
+          <dt>Frameworks</dt><dd>.NET 8, Entity Framework Core, Vue.js, React, Jersey</dd>
+          <dt data-i18n="skills.tools">Données et outils</dt><dd>PostgreSQL, SQLite, Docker, Git, Maven, JUnit, Mockito, Unreal Engine 5</dd>
+          <dt data-i18n="skills.langs">Langues</dt><dd data-i18n="skills.langsv">Français et anglais</dd>
+        </dl>
+      </div>
+      </div>
     </section>
   </main>
 
@@ -235,8 +265,9 @@
     </ul>
   </footer>
 
-  <script src="main.js?v=2026-12-26"></script>
-  <script src="motion.js?v=2026-12-26"></script>
-  <script src="jeu.js?v=2026-12-26"></script>
+  <script src="main.js?v=2026-12-27"></script>
+  <script src="motion.js?v=2026-12-27"></script>
+  <script src="jeu.js?v=2026-12-27"></script>
+  <script src="ludique.js?v=2026-12-27"></script>
 </body>
 </html>
