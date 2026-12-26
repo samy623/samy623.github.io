@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2027-01-02">
+  <link rel="stylesheet" href="style.css?v=2027-01-04">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
@@ -84,11 +84,13 @@
           <h3 data-i18n="exp.role">Stagiaire développeur full-stack, TAQA Morocco</h3>
           <p class="meta" data-i18n="exp.when">Mai à juillet 2026, Casablanca</p>
           <p data-i18n="exp.p1">TAQA Morocco est le premier producteur privé d'électricité au Maroc. J'y ai conçu et développé seul un portail de formation interne, déployé sur le serveur interne de l'entreprise et accessible aux quelque 830 employés (intégration au portail intranet en cours).</p>
-          <ul>
-            <li data-i18n="exp.f1">API REST en C# .NET 8 avec Entity Framework Core, interface en Vue.js, base PostgreSQL conteneurisée avec Docker.</li>
-            <li data-i18n="exp.f2">Vidéos jusqu'à 500 Mo stockées hors de la base pour garder l'API rapide.</li>
-            <li data-i18n="exp.f3">Tableau de bord administrateur : taux d'achèvement, résultats aux quiz, progression par domaine.</li>
-            <li data-i18n="exp.f4">Cinq parcours Microsoft 365 publiés (32 leçons) et formations animées auprès des employés.</li>
+          <ul class="faits">
+            <li><strong data-i18n="exp.f1t">API</strong> <span data-i18n="exp.f1">REST en C# .NET 8 avec Entity Framework Core, interface en Vue.js, base PostgreSQL conteneurisée avec Docker.</span></li>
+            <li><strong data-i18n="exp.f5t">Cours et quiz</strong> <span data-i18n="exp.f5">Leçons, quiz notés, progression et rôles par utilisateur, avec un schéma qui a évolué en 13 migrations.</span></li>
+            <li><strong data-i18n="exp.f2t">Vidéos</strong> <span data-i18n="exp.f2">Jusqu'à 500 Mo, stockées hors de la base pour garder l'API rapide.</span></li>
+            <li><strong data-i18n="exp.f3t">Tableau de bord</strong> <span data-i18n="exp.f3">Taux d'achèvement, résultats aux quiz et progression par domaine, pour les administrateurs.</span></li>
+            <li><strong data-i18n="exp.f4t">Formation</strong> <span data-i18n="exp.f4">Cinq parcours Microsoft 365 publiés (32 leçons) et formations animées auprès des employés.</span></li>
+            <li><strong data-i18n="exp.f6t">Évaluation</strong> <span data-i18n="exp.f6">45 sur 45 par ma superviseure, et 99 % comme note finale du stage.</span></li>
           </ul>
           <a class="more" href="https://github.com/samy623/TAQA-Boite-Outils-Showcase" data-href-en="https://github.com/samy623/TAQA-Toolbox-Showcase" data-i18n="exp.link">Voir la vitrine du projet sur GitHub</a>
         </div>
@@ -116,7 +118,7 @@
           <p class="jeu-pitch" data-i18n="jeu.pitch">1993. Ray descend seul, de nuit, dans les bureaux abandonnés d'Aldren. Le courant est coupé, et une seule zone peut être éclairée à la fois.</p>
           <dl class="fiche">
             <dt data-i18n="jeu.k1">Genre</dt><dd data-i18n="jeu.v1">Horreur, vue à la première personne</dd>
-            <dt data-i18n="jeu.k2">Statut</dt><dd data-i18n="jeu.v2">En développement, deux parties jouables</dd>
+            <dt data-i18n="jeu.k2">Statut</dt><dd data-i18n="jeu.v2">Deux parties jouables, la troisième en préparation</dd>
             <dt data-i18n="jeu.k3">Plateforme</dt><dd data-i18n="jeu.v3">Windows, textes en français et en anglais</dd>
             <dt data-i18n="jeu.k4">Réalisé avec</dt><dd>Unreal Engine 5.9, C++, Blender, MetaHuman</dd>
           </dl>
@@ -129,13 +131,18 @@
               <li data-i18n="jeu.p1">Éclairer une zone éteint toutes les autres : il faut choisir où l'on accepte le noir.</li>
               <li data-i18n="jeu.p2">Une pile de lampe dure quatre minutes. Rester dans le noir a un prix.</li>
               <li data-i18n="jeu.p3">Les réponses sont dans les notes et les cassettes de ceux qui travaillaient là.</li>
+              <li data-i18n="jeu.p4">Certaines choses ne sont plus là où vous les aviez laissées.</li>
+              <li data-i18n="jeu.p5">L'endroit est vide. C'est du moins ce qu'on a dit à Ray.</li>
             </ul>
           </div>
           <div>
             <h4 data-i18n="jeu.make">Ce que j'ai construit</h4>
             <ul>
               <li data-i18n="jeu.m1">Le jeu complet, du concept à la version jouable : scénario, mécaniques, niveaux, son et interface.</li>
+              <li data-i18n="jeu.m5">Une présence conçue pour le jeu, de sa silhouette à ses gestes. Vous ne la verrez pas ici.</li>
+              <li data-i18n="jeu.m6">Les décors et les objets, refaits dans Blender pour un bureau de 1993.</li>
               <li data-i18n="jeu.m2">Une architecture C++ qui sépare les règles du jeu du moteur Unreal, avec plus de 1 300 tests et une cinquantaine de scénarios joués automatiquement.</li>
+              <li data-i18n="jeu.m7">La sauvegarde, l'inventaire, les objectifs et les touches configurables.</li>
               <li data-i18n="jeu.m3">Des agents IA spécialisés (code, tests, modélisation 3D, audio), cadrés par des cahiers des charges et des critères d'acceptation.</li>
               <li data-i18n="jeu.m4">Une quinzaine de versions jouables, améliorées après des essais avec des joueurs.</li>
             </ul>
@@ -267,9 +274,9 @@
     </ul>
   </footer>
 
-  <script src="main.js?v=2027-01-02"></script>
-  <script src="motion.js?v=2027-01-02"></script>
-  <script src="jeu.js?v=2027-01-02"></script>
-  <script src="ludique.js?v=2027-01-02"></script>
+  <script src="main.js?v=2027-01-04"></script>
+  <script src="motion.js?v=2027-01-04"></script>
+  <script src="jeu.js?v=2027-01-04"></script>
+  <script src="ludique.js?v=2027-01-04"></script>
 </body>
 </html>

@@ -185,15 +185,21 @@ li::marker { color: var(--fil); }
   .trio .barre p { flex-basis: 100%; }
 }
 @media (min-width: 1500px) {
-  #experience .texte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 3rem; grid-template-rows: auto auto auto 1fr; }
-  #experience .texte > * { grid-column: 1; }
-  #experience .texte > ul { grid-column: 2; grid-row: 1 / -1; margin: 0; }
-  #experience .more { justify-self: start; align-self: start; }
+  /* Le texte occupe toute la hauteur de la capture à côté de lui. */
+  #experience .fiche-projet { align-items: stretch; }
+  #experience .texte { display: flex; flex-direction: column; }
+  #experience .texte > p { max-width: 82ch; }
+  .faits { list-style: none; padding: 0 !important; margin: auto 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+  .faits li { margin: 0; padding-top: .8rem; border-top: 1px solid var(--ligne); }
+  .faits strong { display: block; font: 700 1.125rem/1.3 var(--display); margin-bottom: .25rem; }
+  #experience .more { align-self: flex-start; }
+  .jeu { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+  .jeu .visuel { grid-row: 1 / 3; }
+  .jeu .jeu-bas { grid-column: 2; }
+  .jeu .texte > .more { margin-bottom: .5rem; }
+  .jeu .fiche { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 0 2.25rem; }
   .trio .texte p { max-width: 68ch; }
-  .jeu { grid-template-columns: minmax(0, 40rem) minmax(0, 20rem) minmax(0, 1fr); align-items: start; }
-  .jeu .jeu-bas { grid-column: auto; grid-template-columns: minmax(0, 1fr); border: 0; padding: 0; }
 }
-
 @media (min-width: 1700px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 62rem); }
   .wire svg { aspect-ratio: 21 / 9; }
@@ -202,7 +208,13 @@ li::marker { color: var(--fil); }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 82rem); }
   .wire svg { aspect-ratio: 27 / 9; }
   .lede { max-width: 44ch; } .avail { max-width: 56ch; }
-  .jeu .jeu-bas { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 3rem; }
+  #experience .fiche-projet, .jeu { grid-template-columns: minmax(0, 54rem) minmax(0, 1fr); gap: 1.5rem 4rem; }
+  .faits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; }
+  .jeu .fiche { grid-template-columns: repeat(4, auto); grid-template-rows: auto auto; justify-content: space-between; }
+  .jeu .jeu-bas { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 3.5rem; }
+  .jeu-bas li { margin-bottom: .8rem; }
+  .formation { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; }
+  .skills { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; gap: .3rem 2.5rem; }
 }
 
 /* ---------- Tablette et téléphone ---------- */
