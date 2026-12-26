@@ -1,4 +1,4 @@
-// Nobody Should Stay Alone : captures du jeu à éclairer à la lampe, ou avec le courant.
+// Nobody Should Stay : captures du jeu à éclairer à la lampe, ou avec le courant.
 (() => {
   const scene = document.getElementById("scene");
   if (!scene) return;
