@@ -44,7 +44,6 @@ const EN = {
   "p3.meta": "Course project. C++, STL.",
   "p3.body": "Simulation of a fleet of autonomous robots in a dynamic warehouse. Routes are computed with Dijkstra on a graph, and memory is managed with smart pointers.",
   "p3.demo": "Warehouse plan: pick an intersection to send the robot there",
-  "jeu.hint": "Move the flashlight over the picture.",
   "jeu.places": "Places in the game",
   "jeu.pitch": "1993. Ray goes down alone, at night, into the abandoned offices of Aldren. The power is out, and only one area can be lit at a time.",
   "jeu.k1": "Genre", "jeu.v1": "First-person horror",

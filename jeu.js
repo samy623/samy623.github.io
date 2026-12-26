@@ -19,7 +19,7 @@
     { file: "comptoir", fr: "Comptoir d'accueil, avec une boîte de piles et un téléphone", en: "Front counter, with a box of batteries and a phone", x: 40, y: 45 }
   ];
 
-  let current = 0, lit = calm.matches, steered = false;
+  let current = 0, lit = true, steered = false;
 
   const aim = (x, y) => {
     dark.style.setProperty("--x", x + "%");
@@ -50,7 +50,9 @@
     image.alt = p[l];
     scene.classList.toggle("claire", lit);
     if (!lit) scene.classList.remove("allume");
-    hint.hidden = lit;
+    hint.textContent = l === "en"
+      ? (lit ? "Then explore the rooms by flashlight." : "Move the flashlight over the picture.")
+      : (lit ? "Vous explorerez alors les lieux à la lampe." : "Déplacez la lampe sur l'image.");
     power.setAttribute("aria-pressed", lit);
     power.textContent = l === "en"
       ? (lit ? "Cut the power" : "Restore the power")

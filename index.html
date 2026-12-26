@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-31">
+  <link rel="stylesheet" href="style.css?v=2027-01-01">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
@@ -101,13 +101,13 @@
 
       <div class="fiche-projet jeu" id="jeu" aria-labelledby="jeu-title" role="group">
         <div class="visuel">
-          <div class="scene" id="scene">
+          <div class="scene claire" id="scene">
             <img id="scene-img" src="assets/jeu/bureaux.jpg" width="1280" height="720" alt="Bureaux vides aux cloisons grises, sous des néons">
             <div class="noir" aria-hidden="true"></div>
           </div>
           <div class="barre">
-            <button type="button" class="action" id="courant" aria-pressed="false">Rétablir le courant</button>
-            <p class="jeu-aide aide" data-i18n="jeu.hint">Déplacez la lampe sur l'image.</p>
+            <button type="button" class="action" id="courant" aria-pressed="true">Couper le courant</button>
+            <p class="jeu-aide aide">Vous explorerez alors les lieux à la lampe.</p>
           </div>
           <div class="vignettes" id="vignettes" role="group" aria-label="Lieux du jeu" data-i18n-aria="jeu.places"></div>
         </div>
@@ -169,7 +169,7 @@
         </div>
       </article>
 
-      <article class="fiche-projet">
+      <article class="fiche-projet inverse">
         <div class="visuel">
           <img class="ecran" src="assets/heatmyfloor.jpg" width="1600" height="858" loading="lazy"
                alt="Plan de pièce dans HeatMyFloor, avec le fil chauffant qui contourne les meubles" data-i18n-alt="p2.alt">
@@ -265,9 +265,9 @@
     </ul>
   </footer>
 
-  <script src="main.js?v=2026-12-31"></script>
-  <script src="motion.js?v=2026-12-31"></script>
-  <script src="jeu.js?v=2026-12-31"></script>
-  <script src="ludique.js?v=2026-12-31"></script>
+  <script src="main.js?v=2027-01-01"></script>
+  <script src="motion.js?v=2027-01-01"></script>
+  <script src="jeu.js?v=2027-01-01"></script>
+  <script src="ludique.js?v=2027-01-01"></script>
 </body>
 </html>
