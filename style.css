@@ -8,8 +8,7 @@
   --marge: clamp(1.5rem, 2.5vw, 4rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
-/* Le contenu va d'un bord à l'autre ; au-delà de 1440 px, tout grandit avec l'écran. */
-html { font-size: max(100%, 41.5% + .65vw); scroll-behavior: smooth; scrollbar-color: var(--marine) var(--mur); }
+html { scroll-behavior: smooth; scrollbar-color: var(--marine) var(--mur); }
 body { margin: 0; background: var(--mur); color: var(--encre); font: 1.0625rem/1.6 var(--text); -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -119,13 +118,6 @@ li::marker { color: var(--fil); }
 .jeu h4 { font: 700 1.125rem var(--display); margin: 0 0 .6rem; }
 .jeu-bas ul { margin: 0; }
 
-/* Le jeu a sa propre ambiance : une bande sombre d'un bord à l'autre de l'écran. */
-.jeu { margin-left: calc(-1 * var(--marge)); margin-right: calc(-1 * var(--marge)); padding: 3rem var(--marge) 3.25rem; background: #0A111C; color: #E9EEF5; }
-.jeu .fiche dt, .jeu .barre p { color: #A9B8CB; }
-.jeu .jeu-bas { border-color: #2A3950; }
-.jeu .vignettes button { opacity: .85; }
-.jeu .vignettes button:hover, .jeu .vignettes button[aria-pressed="true"] { opacity: 1; }
-.jeu .more:hover { color: #FF9A66; }
 .jeu .action[aria-pressed="true"] { background: var(--fil); color: #fff; border-color: transparent; }
 .jeu .action[aria-pressed="true"]:hover { background: #A93406; }
 
@@ -179,13 +171,38 @@ li::marker { color: var(--fil); }
 .card:active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) { .card:hover { border-color: #FF8A4C; background: #1E2F4A; transform: translateY(-3px); } .card:hover:active { transform: scale(.98); } }
 
-/* ---------- Grand écran ---------- */
+/* ---------- Grand écran : la largeur sert à mettre des choses côte à côte, pas à les grossir ---------- */
 @media (min-width: 1100px) {
+  .hero { grid-template-columns: minmax(24rem, 1fr) minmax(0, 46rem); padding-top: 2.5rem; padding-bottom: 2.5rem; }
   .wire svg { aspect-ratio: 16 / 9; }
-  .hero { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); }
-  svg.ecran { max-height: 68vh; }
-  .inverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-  .inverse .visuel { order: 2; }
+  #experience .fiche-projet { grid-template-columns: minmax(0, 44rem) minmax(0, 1fr); }
+  .jeu { grid-template-columns: minmax(0, 44rem) minmax(0, 1fr); }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; }
+  .trio .fiche-projet { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; margin: 0; }
+  .trio .visuel { align-self: stretch; }
+  .trio .ecran { aspect-ratio: 16 / 10; }
+  .trio .barre { min-height: 6.25rem; align-content: flex-start; }
+  .trio .barre p { flex-basis: 100%; }
+}
+@media (min-width: 1500px) {
+  #experience .texte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 3rem; grid-template-rows: auto auto auto 1fr; }
+  #experience .texte > * { grid-column: 1; }
+  #experience .texte > ul { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+  #experience .more { justify-self: start; align-self: start; }
+  .trio .texte p { max-width: 68ch; }
+  .jeu { grid-template-columns: minmax(0, 40rem) minmax(0, 20rem) minmax(0, 1fr); align-items: start; }
+  .jeu .jeu-bas { grid-column: auto; grid-template-columns: minmax(0, 1fr); border: 0; padding: 0; }
+}
+
+@media (min-width: 1700px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 62rem); }
+  .wire svg { aspect-ratio: 21 / 9; }
+}
+@media (min-width: 2100px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 82rem); }
+  .wire svg { aspect-ratio: 27 / 9; }
+  .lede { max-width: 44ch; } .avail { max-width: 56ch; }
+  .jeu .jeu-bas { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 3rem; }
 }
 
 /* ---------- Tablette et téléphone ---------- */
@@ -193,7 +210,6 @@ li::marker { color: var(--fil); }
   .hero, .fiche-projet, .formation, .jeu-bas { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-top: 2rem; gap: 2rem; }
   .fiche-projet { margin-bottom: 3.25rem; }
-  .jeu { padding-top: 1.5rem; padding-bottom: 2rem; }
   .top { flex-wrap: wrap; gap: .5rem 1rem; padding-top: .6rem; padding-bottom: .5rem; }
   .top nav { order: 3; width: 100%; justify-content: space-between; gap: .75rem; }
   .top nav a { font-size: .9688rem; padding: .25rem 0; }

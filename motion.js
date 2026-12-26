@@ -19,8 +19,8 @@
      sans jamais se croiser, et revient au thermostat. */
   function heatingWire(svg) {
     // Sur grand écran, la pièce s'élargit au lieu de grandir en hauteur.
-    const large = window.matchMedia("(min-width: 1100px)").matches;
-    const COLS = large ? 16 : 12, ROWS = 9, CELL = 40, HALF = CELL / 2;
+    const wide = q => window.matchMedia(`(min-width: ${q}px)`).matches;
+    const COLS = wide(2100) ? 27 : wide(1700) ? 21 : wide(1100) ? 16 : 12, ROWS = 9, CELL = 40, HALF = CELL / 2;
     const WIDTH = COLS * CELL, HEIGHT = ROWS * CELL;
     svg.setAttribute("viewBox", `0 0 ${WIDTH} ${HEIGHT}`);
     const furnitureLayer = svg.querySelector(".furniture");
@@ -30,8 +30,8 @@
 
     const pieces = [
       { kind: "sofa", fr: "Canapé", en: "Sofa", c: 2, r: 0, w: 3, h: 2 },
-      { kind: "bed", fr: "Lit", en: "Bed", c: large ? 13 : 9, r: 1, w: 2, h: 3 },
-      { kind: "table", fr: "Table", en: "Table", c: large ? 8 : 5, r: 5, w: 2, h: 2 }
+      { kind: "bed", fr: "Lit", en: "Bed", c: COLS - 3, r: 1, w: 2, h: 3 },
+      { kind: "table", fr: "Table", en: "Table", c: COLS > 12 ? COLS >> 1 : 5, r: 5, w: 2, h: 2 }
     ];
 
     const key = (c, r) => r * COLS + c;
