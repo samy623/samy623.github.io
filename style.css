@@ -171,6 +171,9 @@ li::marker { color: var(--fil); }
 .card:active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) { .card:hover { border-color: #FF8A4C; background: #1E2F4A; transform: translateY(-3px); } .card:hover:active { transform: scale(.98); } }
 
+.faits strong::after { content: "\a0:"; }
+:lang(en) .faits strong::after { content: ":"; }
+
 /* ---------- Grand écran : la largeur sert à mettre des choses côte à côte, pas à les grossir ---------- */
 @media (min-width: 1100px) {
   .hero { grid-template-columns: minmax(24rem, 1fr) minmax(0, 46rem); padding-top: 2.5rem; padding-bottom: 2.5rem; }
@@ -189,8 +192,9 @@ li::marker { color: var(--fil); }
   #experience .fiche-projet { align-items: stretch; }
   #experience .texte { display: flex; flex-direction: column; }
   #experience .texte > p { max-width: 82ch; }
-  .faits { list-style: none; padding: 0 !important; margin: auto 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+  .faits { list-style: none; padding: 0 !important; margin: auto 0 !important; padding-bottom: 1.25rem !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
   .faits li { margin: 0; padding-top: .8rem; border-top: 1px solid var(--ligne); }
+  .faits strong::after, :lang(en) .faits strong::after { content: none; }
   .faits strong { display: block; font: 700 1.125rem/1.3 var(--display); margin-bottom: .25rem; }
   #experience .more { align-self: flex-start; }
   .jeu { grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
