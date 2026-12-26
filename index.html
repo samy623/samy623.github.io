@@ -6,13 +6,13 @@
   <title>Samy Mouchrek | Génie logiciel</title>
   <meta name="description" content="Samy Mouchrek, étudiant en génie logiciel à l'Université Laval. Développement full-stack C# .NET, Java, Vue.js et React. Disponible pour un stage à l'été 2027.">
   <meta property="og:title" content="Samy Mouchrek | Génie logiciel">
-  <meta property="og:description" content="Étudiant en génie logiciel à l'Université Laval. Stage full-stack chez TAQA Morocco, projets Java, C# et C++.">
+  <meta property="og:description" content="Étudiant en génie logiciel à l'Université Laval. Stage full-stack chez TAQA Morocco, projets Java, C# et C++, jeu d'horreur sous Unreal Engine.">
   <meta property="og:image" content="https://samy623.github.io/assets/taqa-accueil.jpg">
   <meta property="og:url" content="https://samy623.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-22">
+  <link rel="stylesheet" href="style.css?v=2026-12-26">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
@@ -93,7 +93,7 @@
         <dl class="skills">
           <dt data-i18n="skills.lang">Langages</dt><dd>Java, C#, C++, TypeScript, Python, SQL</dd>
           <dt>Frameworks</dt><dd>.NET 8, Entity Framework Core, Vue.js, React, Jersey</dd>
-          <dt data-i18n="skills.tools">Données et outils</dt><dd>PostgreSQL, SQLite, Docker, Git, Maven, JUnit, Mockito</dd>
+          <dt data-i18n="skills.tools">Données et outils</dt><dd>PostgreSQL, SQLite, Docker, Git, Maven, JUnit, Mockito, Unreal Engine 5</dd>
           <dt data-i18n="skills.langs">Langues</dt><dd data-i18n="skills.langsv">Français et anglais</dd>
         </dl>
       </div>
@@ -102,6 +102,50 @@
     <!-- PROJETS -->
     <section class="block" id="projets" aria-labelledby="proj-title">
       <h2 id="proj-title" data-i18n="proj.title">Projets</h2>
+
+      <div class="jeu" id="jeu" aria-labelledby="jeu-title" role="group">
+        <div class="jeu-scene">
+          <div class="scene" id="scene">
+            <img id="scene-img" src="assets/jeu/bureaux.jpg" width="1280" height="720" alt="Bureaux vides aux cloisons grises, sous des néons">
+            <div class="noir" aria-hidden="true"></div>
+          </div>
+          <div class="jeu-barre">
+            <button type="button" class="courant" id="courant" aria-pressed="false">Rétablir le courant</button>
+            <p class="jeu-aide" data-i18n="jeu.hint">Déplacez la lampe sur l'image.</p>
+          </div>
+          <div class="vignettes" id="vignettes" role="group" aria-label="Lieux du jeu" data-i18n-aria="jeu.places"></div>
+        </div>
+        <div class="jeu-texte">
+          <h3 id="jeu-title">Nobody Should Stay Alone</h3>
+          <p class="jeu-pitch" data-i18n="jeu.pitch">1993. Ray descend seul, de nuit, dans les bureaux abandonnés d'Aldren. Le courant est coupé, et une seule zone peut être éclairée à la fois.</p>
+          <dl class="fiche">
+            <dt data-i18n="jeu.k1">Genre</dt><dd data-i18n="jeu.v1">Horreur, vue à la première personne</dd>
+            <dt data-i18n="jeu.k2">Statut</dt><dd data-i18n="jeu.v2">En développement, deux parties jouables</dd>
+            <dt data-i18n="jeu.k3">Plateforme</dt><dd data-i18n="jeu.v3">Windows, textes en français et en anglais</dd>
+            <dt data-i18n="jeu.k4">Réalisé avec</dt><dd>Unreal Engine 5.9, C++, Blender, MetaHuman</dd>
+          </dl>
+          <a class="more" href="https://github.com/samy623/Nobody-Should-Stay-Alone-Vitrine" data-href-en="https://github.com/samy623/Nobody-Should-Stay-Alone-Showcase" data-i18n="proj.link">Voir la vitrine sur GitHub</a>
+        </div>
+        <div class="jeu-bas">
+          <div>
+            <h4 data-i18n="jeu.play">Ce qu'on y vit</h4>
+            <ul>
+              <li data-i18n="jeu.p1">Éclairer une zone éteint toutes les autres : il faut choisir où l'on accepte le noir.</li>
+              <li data-i18n="jeu.p2">Une pile de lampe dure quatre minutes. Rester dans le noir a un prix.</li>
+              <li data-i18n="jeu.p3">Les réponses sont dans les notes et les cassettes de ceux qui travaillaient là.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 data-i18n="jeu.make">Ce que j'ai construit</h4>
+            <ul>
+              <li data-i18n="jeu.m1">Le jeu complet, du concept à la version jouable : scénario, mécaniques, niveaux, son et interface.</li>
+              <li data-i18n="jeu.m2">Une architecture C++ qui sépare les règles du jeu du moteur Unreal, avec plus de 1 300 tests et une cinquantaine de scénarios joués automatiquement.</li>
+              <li data-i18n="jeu.m3">Des agents IA spécialisés (code, tests, modélisation 3D, audio), cadrés par des cahiers des charges et des critères d'acceptation.</li>
+              <li data-i18n="jeu.m4">Une quinzaine de versions jouables, améliorées après des essais avec des joueurs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
       <article class="project">
         <figure class="visual visual-hex" aria-hidden="true">
@@ -192,6 +236,7 @@
   </footer>
 
   <script src="main.js?v=2026-12-26"></script>
-  <script src="motion.js?v=2026-12-22"></script>
+  <script src="motion.js?v=2026-12-26"></script>
+  <script src="jeu.js?v=2026-12-26"></script>
 </body>
 </html>
