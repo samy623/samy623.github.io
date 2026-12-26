@@ -71,7 +71,10 @@ const EN = {
   "skills.langs": "Spoken",
   "skills.langsv": "French and English",
   "contact.title": "Let's talk",
-  "contact.body": "I'm looking for a summer 2027 internship and part-time work starting now."
+  "contact.body": "I'm looking for a summer 2027 internship and part-time work starting now.",
+  "contact.mail": "Email",
+  "contact.cvlabel": "Resume",
+  "contact.cv": "Download (PDF)"
 };
 
 // Liens vers les vitrines : version française dans href, version anglaise dans data-href-en.
